@@ -1,0 +1,1 @@
+Es un pdf con todos mis apuntes acerca del curso de cyberseguridad, lo anote en Notion cuando hice el curso, en vacaciones de 2026, a dia de hoy 30-11-2026, cree el repositorio, para poder documentar todo lo que ire aprendiendo para llegar a Cloud Security, y mucho más que ello.
