@@ -37,15 +37,3 @@ tengo pensado terminar esto lo antes posible, tiene 34 niveles, voy en el 6 y lo
 cat , file , du , find , grep, lo nuevo que aprendi es, file, du, find, grep, du para 
 tamano del archivo, find para encontrar, grep que busca lineas de texto que coincidan y
 file que es que tipo de archivo es
-
-Dato importante entendiendo un poco la terminal de linux es la carpeta raiz
-
-Que hay dentro de la carpeta raiz (/)?
-
-Si ejecutamos ls / para ver su contenido, encontraremos carpetas estandar del sistema, cada una con un proposito especifico:
-- /home: Aqui estan las carpetas personales de cada usuario (por ejemplo, /home/tu_usuario), donde guardas tus documentos, descargas e imagenes
-- /bin y /usr: Contienen los programas, aplicaciones y comandos basicos del sistema como el cd, ls, pwd
-- /etc: Guarda los archivos de configuracion de todo el sistema y de los programas instalados.
-- /dev: Representa los dispositivos fisicos conectados a tu equipo (discos duros, teclado, raton, USB) tratados como si fueran archivos
-- /media o /mnt: Es donde suelen aparecer los discos externos o memorias USB cuando los conectas.
-- /root: Es la carpeta personal exclusiva del superusuario (el administrador del sistema), distinta de /.
