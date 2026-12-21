@@ -34,4 +34,12 @@ Ciberespionaje
 Despues de toda esa descripción de lo que es acerca del curso, empezaremos recalcando lo importante
 acerca del curso
 
-Lo primero a destacar es el como nos pueden robar las contraseñas, como atacan, en el video muestran un repo https://github.com/htr-tech/zphisher el cual es una herramienta con paginas de rrss u otras y enseñan a como usar esta herramienta
+# Hacking etico a redes sociales
+Lo primero a destacar es el como nos pueden robar las contraseñas, como atacan, en el video muestran un repo https://github.com/htr-tech/zphisher el cual es una herramienta con paginas de rrss u otras y enseñan a como usar esta herramienta. Luego para camuflar el link usando el repo https://github.com/jaykali/maskphish, instalamos la herramienta y se puede "camuflar" el link.
+
+Tambien nos enseñan beef framework que es una herramienta para tomar control sobre el navegador, con 
+sudo apt install beef-xxs la instalamos, y lo que hace es que ejecuta un script malicioso a la hora de entrar al link, la apk funciona de modo que nos da muchas opciones en las que podemos capturar la información que queremos sacar de la victima, o incluso mandarle anuncios o cosas  parecidas para redirigirlo a que descargue algo y puede ser perfectamente un malware
+
+# Hacking etico a computadores: Troyanos
+
+Empezando podemos controlar una computadora con la herramienta https://gitlab.com/kalilinux/packages/koadic clonando el repo, luego instalando los requerimentos de esta pip3 install -r requerimens.txt (en el repo igual aparece como se ejecuta), luego usamos use stager/js/mshta, luego info, y verificamos que la ip sea la misma ejecutando ifconfig en otra pestaña de la terminal, ejecutamos run, nos dara como un link, eso lo tenemos que ejecutar en la terminal de windows de la victima
