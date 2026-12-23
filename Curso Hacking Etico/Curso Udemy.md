@@ -1,45 +1,60 @@
-En este curso de Hacking Ético y Ciberseguridad para Principiantes se introducira al estudiante a la seguridad informática y la protección contra los ataques cibernéticos. Los estudiantes aprenderán las técnicas y herramientas mas utilizadas por los hackers para comprometer computadoras y robar contraseñas.
+# Curso: Hacking Ético y Ciberseguridad para Principiantes
+## Descripción general
 
-El curso se enfocará en el uso de la distribución de Kali Linux para llevar a cabo los ataques en un ambiente controlado.
+Introducción a la seguridad informática y al *pentesting* utilizando **Kali Linux** en un laboratorio controlado. El curso aborda de forma básica cómo operan ataques comunes (phishing, ingeniería social, malware, troyanos y *backdoors*) y cómo proteger sistemas, cuentas y organizaciones frente a estas amenazas.
 
-El curso también incluirá un enfoque en la ciberseguridad defensiva y las técnicas de protección que se pueden utilizar para defenderse de los ataques cibernéticos. Se enseñarán técnicas para proteger la información de los usuarios y organizaciones, incluyendo las redes sociales, contra el phishing, la ingeniería social y el malware.
+**Temas principales:**
+- Fundamentos de Hacking Ético, *Pentesting* y ciberseguridad defensiva.
+- Uso básico de Kali Linux y herramientas de auditoría.
+- Phishing, ingeniería social y ataques hacia redes sociales.
+- Conceptos de malware, troyanos, *backdoors* y control remoto.
+- Medidas de protección y mitigación.
 
-En resumen, los participantes aprenderán sobre:
+---
 
-Hacking Ético y Penetration Testing
+## 1. Hacking ético a redes sociales
 
-Kali Linux y sus herramientas
+En esta sección se analiza cómo se ejecutan ataques de **phishing** y manipulación de navegadores para robar credenciales o redirigir a la víctima hacia contenido malicioso.
 
-Identificación y explotación de fallos de seguridad
+- **Zphisher** ([github.com/htr-tech/zphisher](https://github.com/htr-tech/zphisher)): Herramienta que genera páginas clonadas de redes sociales y otros servicios para simular campañas de phishing en entornos de prueba.
+- **MaskPhish** ([github.com/jaykali/maskphish](https://github.com/jaykali/maskphish)): Utilidad que permite enmascarar o camuflar la apariencia de un enlace para que parezca legítimo.
+- **BeEF (Browser Exploitation Framework):** Framework enfocado en la explotación de navegadores web mediante un script malicioso inyectado cuando el usuario accede a un enlace. Permite interactuar con la sesión del navegador, capturar información, mostrar avisos o redirigir al usuario hacia descargas potencialmente maliciosas.
 
-Ciberseguridad defensiva y técnicas de protección
+Instalación en Kali Linux:
+```bash
+sudo apt install beef-xss
+```
 
-Ataques de Malware, Uso de Troyanos y Backdoors para comprometer sistemas.
+---
 
-Hacking Etico hacia Redes sociales, uso de tecnicas como el Phishing y cómo protegerse.
+## 2. Hacking ético a computadores: Troyanos
 
-Este curso es ideal para cualquier persona interesada en aprender sobre la seguridad informática y la protección contra los ataques informaticos, sin importar su nivel de conocimiento previo. Al completar el curso, los estudiantes tendrán un conocimiento basico sobre las técnicas y herramientas mas utilizadas por los cibercriminales para atacar sistemas.
+Se aborda el uso de frameworks de post-explotación para establecer control remoto sobre equipos Windows en laboratorio.
 
-Lo que aprenderás
-Aprenderás sobre el Hacking Ético, Ciberseguridad, Seguridad Informática y Pentesting
-Aprenderás a Sustraer información de una PC Infectada por Troyanos
-Aprenderas como los Hackers Realizan Ataques a Cualquier Cuenta de Red Social (Facebook, Instagram, Gmail)
-Aprenderas a como Crear Troyanos e Infectar Dispositivos
-Aprenderás a Espiar y Controlar dispositivos con Malware y Troyanos
-Como hacer Campañas de phishing
-Medidas de seguridad para los sistemas informaticos
-Aprenderás Seguridad Informática
-Ciberespionaje
+- **Koadic** ([gitlab.com/kalilinux/packages/koadic](https://gitlab.com/kalilinux/packages/koadic)): Framework que utiliza scripts de Windows (COM/JScript/VBScript) para ejecutar *stagers* y obtener control de la máquina objetivo.
 
-Despues de toda esa descripción de lo que es acerca del curso, empezaremos recalcando lo importante
-acerca del curso
+**Flujo básico visto en clase:**
+1. Clonar el repositorio e instalar sus dependencias:
+   ```bash
+   pip3 install -r requirements.txt
+   ```
+2. Dentro de la herramienta, seleccionar el *stager* y revisar su configuración:
+   ```bash
+   use stager/js/mshta
+   info
+   ```
+3. Verificar que la IP configurada coincida con la de la máquina atacante (`ifconfig` en otra terminal).
+4. Ejecutar `run` para generar el enlace/comando que el equipo objetivo ejecutaría en su terminal de Windows.
 
-# Hacking etico a redes sociales
-Lo primero a destacar es el como nos pueden robar las contraseñas, como atacan, en el video muestran un repo https://github.com/htr-tech/zphisher el cual es una herramienta con paginas de rrss u otras y enseñan a como usar esta herramienta. Luego para camuflar el link usando el repo https://github.com/jaykali/maskphish, instalamos la herramienta y se puede "camuflar" el link.
+---
 
-Tambien nos enseñan beef framework que es una herramienta para tomar control sobre el navegador, con 
-sudo apt install beef-xxs la instalamos, y lo que hace es que ejecuta un script malicioso a la hora de entrar al link, la apk funciona de modo que nos da muchas opciones en las que podemos capturar la información que queremos sacar de la victima, o incluso mandarle anuncios o cosas  parecidas para redirigirlo a que descargue algo y puede ser perfectamente un malware
+## Reflexión: ¿Cuál es el verdadero propósito del hacking ético?
 
-# Hacking etico a computadores: Troyanos
+Hasta ahora, gran parte de lo que he visto en el curso se enfoca en usar herramientas puntuales (phishing, cortes de red, control remoto, etc.). Aunque sirve como primera noción para saber qué tipos de ataques existen, aprender solo a ejecutar herramientas no es el objetivo real de la ciberseguridad.
 
-Empezando podemos controlar una computadora con la herramienta https://gitlab.com/kalilinux/packages/koadic clonando el repo, luego instalando los requerimentos de esta pip3 install -r requerimens.txt (en el repo igual aparece como se ejecuta), luego usamos use stager/js/mshta, luego info, y verificamos que la ip sea la misma ejecutando ifconfig en otra pestaña de la terminal, ejecutamos run, nos dara como un link, eso lo tenemos que ejecutar en la terminal de windows de la victima
+El verdadero propósito del hacking ético es **simular ataques reales con autorización**, para detectar vulnerabilidades antes que un atacante malicioso, evaluar su impacto y **proponer cómo corregirlas** (el valor real está en el análisis y el reporte, no solo en "entrar").
+
+**Qué me llevo para mi enfoque defensivo:**
+- Las herramientas cambian o quedan obsoletas rápido; lo que realmente importa son los **fundamentos** (redes, Linux, HTTP, permisos) y la **metodología**.
+- Conocer el lado ofensivo me sirve como un "traductor": si entiendo cómo y por qué funciona un ataque, sabré mejor qué monitorear, detectar y mitigar al momento de defender.
+
