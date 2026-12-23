@@ -1,39 +1,50 @@
-Tryhackme  /Estos son todos mis apuntes de los que ire aprendiendo todo por niveles/
+# TryHackMe — Fundamentos y Reconocimiento Web
 
-Ofensivo:
-La idea principal es pensar como un atacante, para poder prevenir incidentes
-Empezando por el primer nivel que seria piratiar una web encontrando paginas ocultas,
-siendo la primera herramienta a utilizar Dirbuster
-dirb httP://fakebank.thm (url)
-ejecución:
-dirb http://fakebank.thm
------------------
+Documentación de los primeros módulos gratuitos completados en TryHackMe antes de continuar mi formación en plataformas gratuitas (**OverTheWire** y **Cisco Networking Academy**).
+
+## 1. Enfoque Ofensivo: Enumeración de Directorios Web
+
+El objetivo de la seguridad ofensiva es adoptar la perspectiva de un atacante para identificar vulnerabilidades antes de que sean explotadas.
+
+En el primer laboratorio práctico se utilizó la herramienta **DIRB** (`dirb`) para descubrir rutas y directorios ocultos en un servidor web mediante diccionarios (*brute force* de URLs):
+
+```bash
+dirb [http://fakebank.thm](http://fakebank.thm)
+```
+
+### Salida obtenida
+
+```text
 DIRB v2.22
 By The Dark Raver
------------------
 
----- Scanning URL: http://fakebank.thm/ ----
+---- Scanning URL: [http://fakebank.thm/](http://fakebank.thm/) ----
 
-+ http://fakebank.thm/bank-transfer (CODE:200|SIZE:4663)
-+ http://fakebank.thm/images (CODE:301|SIZE:179)
++ [http://fakebank.thm/bank-transfer](http://fakebank.thm/bank-transfer) (CODE:200|SIZE:4663)
++ [http://fakebank.thm/images](http://fakebank.thm/images) (CODE:301|SIZE:179)
 
------------------
 END_TIME: Tue, Dec 01, 2026, 14:59:24
 DOWNLOADED: 4610 - FOUND: 2
+```
 
-Entonces con las otras paginas vistas en +, podemos hacer a ellas
+* **`CODE: 200`:** Recurso accesible directamente (`/bank-transfer`), lo que permite identificar funcionalidades internas expuestas.
+* **`CODE: 301`:** Redirección permanente hacia un directorio existente (`/images`).
 
-defensiva:
-En la parte defensiva generalmente pensamos en como puede atacar un hacker, este puede ser astuto y rapido,
-o silencioso, o ambas. En las paginas web si se detecta a algún hacker se puede tomar varias tecnicas
-para detenerlo, relantizar la rapidez con la que se puede acceder a las paginas, etc.
+## 2. Enfoque Defensivo
 
-haciendo un test de tryhackme sobre el rol que cumpliria me salio
-Incident Responder
-Incident responders investigate active threats, contain damage and help organisations recover quickly.
+Desde la perspectiva defensiva, se analiza el comportamiento de un posible atacante (velocidad, sigilo o combinación de ambos) para aplicar contramedidas, tales como:
 
-resulto que tryhackme ahora me pide pagar, me cambie a una pagina llamada OverTheWire que te enseña  a moverte en la terminal,
-tengo pensado terminar esto lo antes posible, tiene 34 niveles, voy en el 6 y lo que he usado es ls , cd ,
-cat , file , du , find , grep, lo nuevo que aprendi es, file, du, find, grep, du para 
-tamano del archivo, find para encontrar, grep que busca lineas de texto que coincidan y
-file que es que tipo de archivo es
+* Detección de patrones de escaneo automatizado en los registros (*logs*).
+* Limitación de tasa de peticiones (*rate limiting*) para ralentizar o bloquear ataques de fuerza bruta.
+* Restricción adecuada de acceso a rutas administrativas o sensibles.
+
+## 3. Perfil de Rol
+
+* **Resultado del test vocacional de TryHackMe:** *Incident Responder*
+  > "Incident responders investigate active threats, contain damage and help organisations recover quickly."
+
+---
+
+## Transición de estudio
+
+Al alcanzar el límite de contenido gratuito en la plataforma, continué mi práctica de terminal Linux en **OverTheWire (Bandit)** (avanzando con `ls`, `cd`, `cat`, `file`, `du`, `find` y `grep`) y mi formación estructurada en **Cisco Networking Academy**.
