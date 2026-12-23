@@ -1,1 +1,5 @@
-Es un pdf con todos mis apuntes acerca del curso de cyberseguridad, lo anote en Notion cuando hice el curso, en vacaciones de 2026, a dia de hoy 30-11-2026, cree el repositorio, para poder documentar todo lo que ire aprendiendo para llegar a Cloud Security, y mucho más que ello.
+# Apuntes del Curso de Ciberseguridad
+
+Este documento recopila mis apuntes del curso de ciberseguridad realizados originalmente en Notion durante las vacaciones de 2026.
+
+Con la creación de este repositorio el **30 de noviembre de 2026**, consolido este material como parte de mi documentación continua en mi proceso de formación y especialización hacia **Cloud Security** y áreas afines.
